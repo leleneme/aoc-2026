@@ -1,10 +1,10 @@
 import solutions;
 
-import std.stdio : writefln;
-import std.file : readText, exists;
 import std.format : format;
+import std.stdio : writefln;
+import std.typecons : tuple;
+import std.file : readText, exists;
 import std.datetime.stopwatch : StopWatch, AutoStart;
-import std.typecons : tuple, Tuple;
 
 alias DayFn = string function(string);
 
