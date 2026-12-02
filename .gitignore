@@ -1,0 +1,17 @@
+.dub
+docs.json
+__dummy.html
+docs/
+/aoc-2026
+aoc-2026.so
+aoc-2026.dylib
+aoc-2026.dll
+libaoc-2026.a
+aoc-2026.a
+aoc-2026.lib
+aoc-2026-test-*
+*.exe
+*.pdb
+*.o
+*.obj
+*.lst
