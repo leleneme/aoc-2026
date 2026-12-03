@@ -25,14 +25,13 @@ alias Square = Point[4];
 
 public:
 
-// TODO, use less memory and time, 4ms is too much
 string dayThree(string input)
 {
-    string[] lines = input.lineSplitter.array;
+    auto lines = input.lineSplitter.array;
     assert(lines.length != 0);
 
-    Point[] points;
     bool[Point] pointSet;
+    Point[][] rows;
 
     foreach (y, line; lines)
     {
@@ -40,58 +39,41 @@ string dayThree(string input)
         {
             if (ch == '#')
             {
-                points ~= Point(x, y);
+                auto p = Point(x, y);
+
+                pointSet[p] = true;
+
+                if (rows.length <= y)
+                    rows.length = y + 1;
+
+                rows[y] ~= p;
             }
         }
     }
 
-    ulong maxX = 0;
+    ulong count = 0;
 
-    foreach (p; points)
+    foreach (row; rows)
     {
-        pointSet[p] = true;
-        if (p.x > maxX)
-            maxX = p.x;
-    }
-
-    Square[] squares;
-
-    foreach (i, p1; points)
-    {
-        Point[] candidates;
-
-        // given p1, find any points on the same row
-        foreach (x; (p1.x + 1) .. (maxX + 1))
+        foreach (i, p1; row)
         {
-            auto candidate = Point(x, p1.y);
-
-            if (candidate in pointSet)
+            foreach (p2; row[i + 1 .. $])
             {
-                candidates ~= candidate;
+                auto dx = p2.x - p1.x;
+
+                auto p3e = Point(p1.x, p1.y - dx) in pointSet;
+                auto p4e = Point(p2.x, p2.y - dx) in pointSet;
+
+                if (p3e && p4e)
+                    count++;
             }
         }
-
-        // for each point in the same row
-        foreach (p2; candidates)
-        {
-            auto dx = p2.x - p1.x;
-
-            // check if there are points below p1 and p2, that could form a square
-            auto p3 = Point(p1.x, p1.y - dx);
-            auto p4 = Point(p2.x, p2.y - dx);
-            if ((p3 in pointSet) && (p4 in pointSet))
-            {
-                Square sq = [p1, p2, p3, p4];
-                squares ~= sq;
-            }
-        }
-
     }
 
-    return (squares.length).to!string;
+    return count.to!string;
 }
 
 string dayThreePartTwo(string input)
 {
-    return "";
+    return "TODO";
 }
