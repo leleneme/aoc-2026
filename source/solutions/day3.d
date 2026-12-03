@@ -1,26 +1,11 @@
 module solutions.day3;
 
-import std.stdio;
 import std.conv : to;
 import std.array : array;
-import std.algorithm : count, map, sort;
-import std.string : lineSplitter, outdent;
-import std.typecons : Tuple, tuple;
+import std.string : lineSplitter;
+import std.typecons : Tuple;
 
-struct Point
-{
-    ulong x, y;
-
-    int opCmp(const ref Point other) const
-    {
-        if (x != other.x)
-            return x < other.x ? -1 : 1;
-        if (y != other.y)
-            return y < other.y ? -1 : 1;
-        return 0;
-    }
-}
-
+alias Point = Tuple!(ulong, "x", ulong, "y");
 alias Square = Point[4];
 
 public:
@@ -40,7 +25,6 @@ string dayThree(string input)
             if (ch == '#')
             {
                 auto p = Point(x, y);
-
                 pointSet[p] = true;
 
                 if (rows.length <= y)
@@ -75,5 +59,45 @@ string dayThree(string input)
 
 string dayThreePartTwo(string input)
 {
-    return "TODO";
+    string[] lines = input.lineSplitter.array;
+    assert(lines.length != 0);
+
+    Point[] points;
+    bool[Point] pointSet;
+
+    foreach (y, line; lines)
+    {
+        foreach (x, ch; line)
+        {
+            if (ch == '#')
+            {
+                auto p = Point(x, y);
+                points ~= p;
+                pointSet[p] = true;
+            }
+        }
+    }
+
+    ulong count = 0;
+
+    foreach (p1; points)
+    {
+        foreach (p2; points)
+        {
+            auto dx = p2.x - p1.x;
+            auto dy = p2.y - p1.y;
+
+            if (dx == 0 && dy == 0)
+                continue;
+
+            // rotate 90º counterclockwise.
+            auto p3e = Point(p1.x - dy, p1.y + dx) in pointSet;
+            auto p4e = Point(p2.x - dy, p2.y + dx) in pointSet;
+
+            if (p3e && p4e)
+                count++;
+        }
+    }
+
+    return (count / 4).to!string;
 }
