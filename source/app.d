@@ -16,8 +16,9 @@ struct DayDef
 }
 
 const auto days = [
-	DayDef(name: "Dusty Shed", partOne: &dayOne, partTwo: &dayOnePartTwo),
-	DayDef(name: "Fulminating Farmland", partOne: &dayTwo, partTwo: &dayTwoPartTwo)
+	DayDef("Dusty Shed", &dayOne, &dayOnePartTwo),
+	DayDef("Fulminating Farmland", &dayTwo, &dayTwoPartTwo),
+	DayDef("Foggy Forest", &dayThree, &dayThreePartTwo),
 ];
 
 auto runWithStopWatch(DayFn fn, string input)

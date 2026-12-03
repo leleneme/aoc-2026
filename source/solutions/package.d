@@ -1,4 +1,10 @@
 module solutions;
 
-public import solutions.day1;
-public import solutions.day2;
+import std.conv : to;
+
+enum DayCount = 3;
+
+static foreach (n; 1 .. DayCount + 1)
+{
+    mixin("public import solutions.day" ~ n.to!string ~ ";");
+}
